@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+:root,
+html,
+body,
+#app {
+  /* Removing this will show the resolution of the overlay, please in prod. env keep this. */
+  background: transparent !important;
+}

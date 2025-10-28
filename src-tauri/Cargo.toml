@@ -1,0 +1,43 @@
+[package]
+name = "overlay-example"
+version = "0.1.0"
+description = "An overlay example made with Tauri."
+authors = ["Sovereign"]
+edition = "2021"
+
+[lib]
+name = "overlay_example_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.2.5", features = [
+  "macos-private-api",
+  "devtools", "image-png", "image-ico", "tray-icon",
+] }
+serde = { version = "1.0.203", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.38.0", features = [
+  "full",
+] }
+tauri-plugin-window-state = { git = "https://github.com/Hacksore/plugins-workspace", branch = "v2" }
+tauri-plugin-opener = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-process = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-log = "2"
+anyhow = "1.0.86"
+log = "0.4.22"
+windows-sys = { version = "0.59.0", features = ["Win32_UI_WindowsAndMessaging"] }
+
+# macos dependencies
+[target.'cfg(target_os = "macos")'.dependencies]
+objc = "0.2.7"
+cocoa = "0.26.0"
+tauri-nspanel = { git = "https://github.com/ahkohd/tauri-nspanel", branch = "v2" }
+system-notification = { git = "https://github.com/ahkohd/tauri-toolkit", branch = "v2" }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
